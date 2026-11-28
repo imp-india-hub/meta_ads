@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ad Bench — Meta Campaign Launcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="frame">
+
+  <aside class="rail">
+    <div class="brand">
+      <span class="brand-mark">AB</span>
+      <span class="brand-name">Ad&nbsp;Bench</span>
+    </div>
+    <nav class="railnav">
+      <button class="railbtn active" data-view="launch">Launch</button>
+      <button class="railbtn" data-view="templates">Templates</button>
+      <button class="railbtn" data-view="campaigns">Campaigns</button>
+      <button class="railbtn" data-view="qr">Review QR</button>
+    </nav>
+    <div class="rail-status" id="conn-status">
+      <span class="dot" id="conn-dot"></span>
+      <span id="conn-text">checking account…</span>
+    </div>
+  </aside>
+
+  <main class="stage">
+
+    <!-- LAUNCH VIEW -->
+    <section class="view" id="view-launch">
+      <header class="view-head">
+        <div>
+          <p class="eyebrow">Build once, fire when ready</p>
+          <h1>Assemble a campaign</h1>
+        </div>
+        <select id="template-picker" class="picker">
+          <option value="">Start from a saved template…</option>
+        </select>
+      </header>
+
+      <form id="launch-form" class="grid">
+
+        <div class="card span-2">
+          <h2>Campaign</h2>
+          <div class="field">
+            <label for="campaignName">Campaign name</label>
+            <input id="campaignName" required placeholder="Autumn Promo — Traffic" />
+          </div>
+          <div class="field">
+            <label for="pagePicker">Facebook Page</label>
+            <select id="pagePicker">
+              <option value="">Loading your Pages…</option>
+            </select>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="objective">Objective</label>
+              <select id="objective">
+                <option value="OUTCOME_TRAFFIC">Traffic</option>
+                <option value="OUTCOME_ENGAGEMENT">Engagement</option>
+                <option value="OUTCOME_LEADS">Leads</option>
+                <option value="OUTCOME_SALES">Sales</option>
+                <option value="OUTCOME_AWARENESS">Awareness</option>
+                <option value="OUTCOME_APP_PROMOTION">App promotion</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dailyBudget">Daily budget (your ad account's currency)</label>
+              <input id="dailyBudget" type="number" min="1" step="0.01" required placeholder="500" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="startTime">Start (optional)</label>
+              <input id="startTime" type="datetime-local" />
+            </div>
+            <div class="field">
+              <label for="endTime">End (optional)</label>
+              <input id="endTime" type="datetime-local" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Audience</h2>
+          <div class="field">
+            <label for="countries">Countries (comma-separated ISO codes)</label>
+            <input id="countries" placeholder="US, CA" value="US" />
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="ageMin">Min age</label>
+              <input id="ageMin" type="number" min="13" max="65" value="18" />
+            </div>
+            <div class="field">
+              <label for="ageMax">Max age</label>
+              <input id="ageMax" type="number" min="13" max="65" value="55" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="genders">Gender</label>
+            <select id="genders">
+              <option value="all">All</option>
+              <option value="1">Men</option>
+              <option value="2">Women</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="interests">Interests (comma-separated, optional)</label>
+            <input id="interests" placeholder="Fitness, Yoga" />
+          </div>
+          <div class="field">
+            <label for="placements">Placements</label>
+            <select id="placements">
+              <option value="automatic">Automatic (Facebook + Instagram)</option>
+              <option value="facebook_only">Facebook only — no Instagram</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Creative</h2>
+          <div class="field">
+            <label for="linkUrl">Destination URL</label>
+            <input id="linkUrl" type="url" required placeholder="https://example.com/landing" />
+          </div>
+          <div class="field">
+            <label for="headline">Headline</label>
+            <input id="headline" maxlength="40" required placeholder="Under 40 characters" />
+          </div>
+          <div class="field">
+            <label for="primaryText">Primary text</label>
+            <textarea id="primaryText" rows="3" required placeholder="What shows above the image"></textarea>
+          </div>
+          <div class="field">
+            <label for="description">Description (optional)</label>
+            <input id="description" maxlength="30" placeholder="Under 30 characters" />
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="callToAction">Call to action</label>
+              <select id="callToAction">
+                <option value="LEARN_MORE">Learn more</option>
+                <option value="SHOP_NOW">Shop now</option>
+                <option value="SIGN_UP">Sign up</option>
+                <option value="DOWNLOAD">Download</option>
+                <option value="GET_QUOTE">Get quote</option>
+                <option value="CONTACT_US">Contact us</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="imageFile">Image</label>
+              <input id="imageFile" type="file" accept="image/*" />
+            </div>
+          </div>
+          <p class="hint" id="image-hint">No image uploaded yet.</p>
+        </div>
+
+        <div class="card span-2 launchbar">
+          <label class="checkline">
+            <input type="checkbox" id="saveAsTemplate" />
+            Save these settings as a reusable template
+          </label>
+          <button type="submit" class="btn-launch" id="launch-btn">
+            <span class="btn-glyph">▲</span> Assemble &amp; create (paused)
+          </button>
+        </div>
+      </form>
+
+      <div class="card span-2 sequence" id="sequence" hidden>
+        <h2>Launch sequence</h2>
+        <ol class="seqlist" id="seqlist">
+          <li data-step="campaign"><span class="seqdot"></span> Create campaign</li>
+          <li data-step="adset"><span class="seqdot"></span> Create ad set &amp; targeting</li>
+          <li data-step="creative"><span class="seqdot"></span> Upload creative</li>
+          <li data-step="ad"><span class="seqdot"></span> Assemble ad</li>
+        </ol>
+        <div id="seq-result"></div>
+      </div>
+    </section>
+
+    <!-- TEMPLATES VIEW -->
+    <section class="view" id="view-templates" hidden>
+      <header class="view-head">
+        <div>
+          <p class="eyebrow">Reusable blueprints</p>
+          <h1>Templates</h1>
+        </div>
+      </header>
+      <div class="tpl-list" id="tpl-list"></div>
+    </section>
+
+    <!-- CAMPAIGNS VIEW -->
+    <section class="view" id="view-campaigns" hidden>
+      <header class="view-head">
+        <div>
+          <p class="eyebrow">Live in your ad account</p>
+          <h1>Campaigns</h1>
+        </div>
+        <button class="btn-ghost" id="refresh-campaigns">Refresh</button>
+      </header>
+      <table class="camp-table">
+        <thead>
+          <tr><th>Name</th><th>Objective</th><th>Status</th><th>Daily budget</th><th></th></tr>
+        </thead>
+        <tbody id="camp-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- REVIEW QR VIEW -->
+    <section class="view" id="view-qr" hidden>
+      <header class="view-head">
+        <div>
+          <p class="eyebrow">Scan to review</p>
+          <h1>Review QR generator</h1>
+        </div>
+      </header>
+      <div class="card">
+        <div class="row">
+          <div class="field">
+            <label for="qrBusiness">Business name (shown on the printed card)</label>
+            <input id="qrBusiness" placeholder="Your business name" />
+          </div>
+          <div class="field">
+            <label for="qrFb">Facebook Page username or numeric ID</label>
+            <input id="qrFb" placeholder="yourpage  or  1234567890" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="qrIg">Instagram handle (optional)</label>
+            <input id="qrIg" placeholder="@yourhandle" />
+          </div>
+          <div class="field" style="justify-content:flex-end">
+            <button class="btn-launch" id="qr-generate" type="button">Generate QR codes</button>
+          </div>
+        </div>
+        <p class="hint">Instagram has no review feature, so its QR opens your profile. Always scan once with your phone to confirm the link opens the right place.</p>
+      </div>
+      <div class="qr-grid" id="qr-grid"></div>
+      <div class="qr-actions" id="qr-actions" hidden>
+        <button class="btn-ghost" id="qr-print" type="button">Print cards</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
