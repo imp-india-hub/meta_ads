@@ -116,3 +116,16 @@ templates/templates.json  Where saved templates persist
 - Meta deprecates API versions on a rolling schedule — if calls start failing
   with a version error, bump `META_API_VERSION` in `.env` to the current
   version listed at [developers.facebook.com/docs/graph-api/changelog](https://developers.facebook.com/docs/graph-api/changelog).
+
+
+## Deploying on Vercel
+
+1. Push the folder to a Git repo and import it in Vercel (no build settings needed; Vercel detects `server.js`).
+2. In **Project Settings → Environment Variables** add: `META_ACCESS_TOKEN`, `META_AD_ACCOUNT_ID`, optionally `META_PAGE_ID`, `META_API_VERSION`, and **`APP_PASSWORD`** (required on Vercel — the app refuses to serve API calls without it, because anyone with your URL could otherwise launch ads on your account).
+3. **Redeploy after any environment variable change** — Vercel only applies new values to new deployments.
+4. Open the site; the browser asks for a password (username can be anything).
+
+Limits on Vercel:
+- Saved templates live in `/tmp` and disappear on redeploy or cold start.
+- Image uploads are capped at about 4 MB (Vercel's request size limit).
+- A Graph Explorer token lasts only 1–2 hours; the Access Token Debugger's "Extend Access Token" button gives about 60 days.

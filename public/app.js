@@ -21,7 +21,12 @@ async function loadPages() {
       picker.appendChild(opt);
     });
   } catch (err) {
-    picker.innerHTML = `<option value="">Couldn't load Pages \u2014 add pages_show_list permission to your token</option>`;
+    const msg = String(err.message || "unknown error").slice(0, 140);
+    picker.innerHTML = "";
+    const opt = document.createElement("option");
+    opt.value = "";
+    opt.textContent = `Couldn't load Pages: ${msg}`;
+    picker.appendChild(opt);
   }
 }
 loadPages();
