@@ -21,7 +21,7 @@ async function loadPages() {
       picker.appendChild(opt);
     });
   } catch (err) {
-    const msg = String(err.message || "unknown error").slice(0, 140);
+    const msg = String(err.message || "unknown error").slice(0, 220);
     picker.innerHTML = "";
     const opt = document.createElement("option");
     opt.value = "";
