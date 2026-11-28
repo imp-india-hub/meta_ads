@@ -317,11 +317,16 @@ async function loadCampaigns() {
 
 // ---- Review QR generator ----
 function fbReviewUrl(raw) {
-  const v = raw.trim().replace(/^https?:\/\/(www\.)?facebook\.com\//i, "").replace(/^@/, "").replace(/\/+$/, "");
-  if (!v) return null;
-  return /^\d+$/.test(v)
-    ? `https://www.facebook.com/profile.php?id=${v}&sk=reviews`
-    : `https://www.facebook.com/${encodeURIComponent(v)}/reviews`;
+  const input = raw.trim();
+  if (!input) return null;
+  // A full link copied from the Page's Reviews tab is the most reliable: use it as-is.
+  if (/^https?:\/\//i.test(input)) return input.replace(/^http:/i, "https:");
+  const v = input
+    .replace(/^(www\.)?facebook\.com\//i, "")
+    .replace(/^@/, "")
+    .replace(/\/+$/, "")
+    .replace(/\/reviews$/i, "");
+  return v ? `https://www.facebook.com/${encodeURIComponent(v)}/reviews` : null;
 }
 function igProfileUrl(raw) {
   const v = raw.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/^@/, "").replace(/\/+$/, "");
@@ -345,6 +350,7 @@ async function makeQrCard(title, sub, url, business, filename) {
     <p class="qr-sub">${escapeHtml(sub)}</p>
     <img alt="${escapeHtml(title)} QR code" src="${data.dataUrl}" />
     <div class="qr-url">${escapeHtml(url)}</div>
+    <a class="btn-ghost" href="${escapeHtml(url)}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Test link</a>
     <a class="btn-ghost" download="${filename}" href="${data.dataUrl}" style="display:inline-block;text-decoration:none">Download PNG</a>`;
   return card;
 }
